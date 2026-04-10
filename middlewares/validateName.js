@@ -2,26 +2,32 @@ const { errorResponse } = require('../utils/response')
 
 function validateName(req, res, next) {
   const { name } = req.query
-  console.log('query:', req.query)
-console.log('name:', req.query.name)
-console.log('type:', typeof req.query.name)
-console.log('isArray:', Array.isArray(req.query.name))
+
+  //Missing or empty
   if (name === undefined || name === null) {
     return res.status(400).json(errorResponse('Missing or empty name parameter'))
   }
 
+  // Type validation
   if (Array.isArray(name) || typeof name !== 'string') {
-    return res.status(422).json(errorResponse('name is not a string'))
+    return res.status(422).json(errorResponse('Non-string name'))
   }
 
   const trimmed = name.replace(/^["']|["']$/g, '').trim()
 
+  // empty after cleanup
   if (trimmed.length === 0) {
     return res.status(400).json(errorResponse('Missing or empty name parameter'))
   }
 
-  if (!/^\p{L}+[\p{L}\s'-]*$/u.test(trimmed)) {
-    return res.status(422).json(errorResponse('name is not a string'))
+  // Reject pure numbers (business rule)
+  if (/^\d+$/.test(trimmed)) {
+    return res.status(422).json(errorResponse('name cannot be only numbers'))
+  }
+
+  // Allow letters + numbers mix
+  if (!/^[\p{L}\p{N}]+[\p{L}\p{N}\s'-]*$/u.test(trimmed)) {
+    return res.status(422).json(errorResponse('Invalid name format'))
   }
 
   req.query.name = trimmed
