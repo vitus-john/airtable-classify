@@ -25,10 +25,10 @@ Single-endpoint Node.js API that calls the Genderize service, processes the resp
   "data": {
     "name": "john",
     "gender": "male",
-    "probability": 0.99,
-    "sample_size": 1234,
+    "probability": 1,
+    "sample_size": 2692560,
     "is_confident": true,
-    "processed_at": "2026-04-01T12:00:00Z"
+    "processed_at": "2026-04-10T19:47:08.225Z"
   }
 }
 ```
@@ -68,7 +68,7 @@ The server listens on `PORT` from the environment, or defaults to `5000`.
 ## Example Request
 
 ```bash
-curl "http://localhost:5000/api/classify?name=john"
+curl "https://airtable-classify.vercel.app/api/classify?name=john"
 ```
 
 ## Notes
@@ -81,7 +81,7 @@ A simple Express API that classifies a name using the Genderize API.
 ## Base URL
 
 ```
-http://localhost:5000
+https://airtable-classify.vercel.app
 ```
 
 ## Endpoint
